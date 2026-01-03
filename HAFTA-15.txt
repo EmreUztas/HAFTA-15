@@ -1,0 +1,15 @@
+create procedure hizala3
+(@musteri_kodu int)
+as
+begin
+select verilen_urun.musteri_kodu,sum(urun_tutar),sum(verilen_para)
+from para
+inner join verilen_urun
+on verilen_urun.musteri_kodu=para.musteri_kodu
+where verilen_urun.musteri_kodu=@musteri_kodu
+group by verilen_urun.musteri_kodu
+order by sum(urun_tutar)
+end
+
+exec hizala3 203
+
